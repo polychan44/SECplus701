@@ -1,0 +1,143 @@
+TOOLS:
+wazuh
+jumpserver
+elastic.co
+https://attack.mitre.org/
+splunk
+crowdstrike
+
+
+!@wazuh
+root
+C1sc0123
+systemctl stop firewalld
+ip addr
+
+!@wazuh GUI
+https://208.8.8.46
+admin
+C1sc0123..
+
+
+!@elastic
+root
+C1sc0123
+ip addr
+!@GUI ELASTIC
+http://208.8.8.133:5601
+systemctl restart elasticsearch.service
+admin
+C1sc0123
+
+!@f1k configs
+enable
+conf t
+int g1
+no shut
+ip addr dhcp
+end
+sh ip int brief
+
+208.8.8.138
+
+conf t
+logging on
+logging host 208.8.8.133 transport udp port 9001
+logging trap informational
+end
+
+
+config t
+login on-failure log
+login on-success log
+end
+
+-------------------------
+
+codeshare.io/amQVVo
+
+config t
+NO ip access-list standard NOPORN
+ip access-list standard NOPORN
+DENY 66.254.0.0 0.0.255.255  log
+deny 161.49.0.0 0.0.255.255  log
+DENY 104.21.0.0 0.0.255.255  log
+DENY 68.235.0.0 0.0.255.255  log
+DENY 104.17.0.0 0.0.255.255  log
+DENY 88.208.0.0 0.0.255.255  log
+DENY 208.77.0.0 0.0.255.255  log
+DENY 172.67.0.0 0.0.255.255  log
+DENY 172.66.0.0 0.0.255.255  log
+DENY 162.159.0.0 0.0.255.255 log
+Permit Any
+Int Gi 1
+ ip access-group NOPORN in
+end
+
+-----------------------------
+
+
+.ovs
+jumpserver
+
+ip -4 addr
+192.168.102.100
+http://192.168.102.100:4000
+admin
+C1sc0123
+
+
+
+
+config t
+ip domain-name rivanit.com
+username admin privilege 15 secret pass
+username cathy privilege 15 secret pass
+crypto key generate rsa
+
+How many bits in the modulus [512]: 2048
+
+ip ssh version 2
+line vty 0 14
+login local
+transport input ssh
+end
+
+
+C1sc0123#
+
+
+Firewall: 208.8.8.138
+
+zabbix:
+208.8.8.252
+
+Admin
+zabbix
+
+dnf install net-snmp-utils -y
+
+
+
+https://codeshare.io/aykVd0
+
+!@put in for snmpV2 f1k
+conf t
+access-list 10 permit 208.8.8.252
+snmp-server community public RO 10
+end
+
+
+systemctl restart zabbix-server
+
+
+snmpv3
+conf t
+snmp-server group zabbix v3 priv
+snmp-server user admin zabbix v3 auth sha C1sc0123 priv aes 128 C1sc0123
+end
+
+
+
+
+
